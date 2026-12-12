@@ -15,6 +15,21 @@
 </script>
 
 <div class="flex flex-wrap items-center justify-between gap-3">
+<div role="group" aria-label="Month" class="flex w-full gap-2 overflow-x-auto sm:hidden">
+	{#each periods as option (option)}
+		<button
+			type="button"
+			aria-pressed={period === option}
+			class="flex-1 cursor-pointer rounded-2xl border px-4 py-3 text-base whitespace-nowrap transition {period ===
+			option
+				? 'border-cyan-400 bg-cyan-400/15 font-medium text-cyan-300'
+				: 'border-white/10 text-slate-400'}"
+			onclick={() => onPeriodChange(option)}
+		>
+			{formatPeriod(option)}
+		</button>
+	{/each}
+</div>
 	<label class="group relative block w-full sm:w-64">
 	<span class="sr-only">Month</span>
 	<select
