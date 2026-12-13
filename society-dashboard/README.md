@@ -1,56 +1,59 @@
-# sv
+# Society Maintenance Transparency Dashboard
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+A responsive dashboard that helps residents see how their society's maintenance collections are spent. It uses typed mock data for Green Heights and displays monthly totals, collection rate, and individual transactions.
 
-## Creating a project
+## Features
 
-If you're seeing this, you've probably already done this step. Congrats!
+- Monthly summary for collected maintenance, expenses, balance, and collection rate.
+- Month and transaction-type filters, with data for September–November 2026.
+- Typed mock API at `/api/society/[id]/transactions`.
+- Loading skeleton, request error with retry, and responsive transaction table.
+- Unit tests for summary calculations and a component test for transaction rows.
 
-```sh
-# create a new project
-npx sv create my-app
+## Setup
+
+1. Install [Node.js](https://nodejs.org/) (version 20 or newer recommended).
+2. Clone this repository and open its project directory.
+3. Install dependencies with `npm install`.
+4. Start the development server with `npm run dev`, then open the local URL printed in the terminal.
+
+## Scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run check` | Run Svelte and TypeScript checks |
+| `npm test` | Run the Vitest test suite |
+| `npm run build` | Create a production build |
+| `npm run preview` | Preview the production build |
+
+To see the retryable error state, open the dashboard with `?fail` in the URL. The mock endpoint intentionally returns an error when that query parameter is present.
+
+## Project structure
+
+```text
+src/
+├── lib/
+│   ├── components/
+│   │   ├── FilterBar.svelte
+│   │   ├── SummaryCard.svelte
+│   │   ├── TransactionTable.svelte
+│   │   └── TransactionTable.spec.ts
+│   ├── server/
+│   │   └── data.ts
+│   ├── transactions.svelte.ts
+│   ├── types.ts
+│   ├── utils.ts
+│   └── utils.spec.ts
+└── routes/
+    ├── api/society/[id]/transactions/+server.ts
+    ├── +layout.svelte
+    ├── +page.svelte
+    └── layout.css
 ```
 
-To recreate this project with the same configuration:
+`types.ts` defines the shared domain types, `server/data.ts` provides demo records, and `transactions.svelte.ts` manages the loading, success, and error states. The route page derives the selected month's summary and filtered transactions from that state.
 
-```sh
-# recreate this project
-npx sv@1.9.0 create --template minimal --types ts --install npm society-dashboard
-```
 
-## Adding features
 
-Add features to your project with `sv add`:
 
-```sh
-npx sv add
-```
-
-For example, to add Tailwind CSS:
-
-```sh
-npx sv add tailwindcss
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
-
-```sh
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.

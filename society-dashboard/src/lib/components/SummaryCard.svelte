@@ -18,8 +18,8 @@
 </script>
 
 <div
-	class="h-full rounded-3xl border border-white/10 bg-white/5 p-6 transition duration-300 hover:-translate-y-1 hover:border-cyan-400/60 hover:shadow-lg hover:shadow-cyan-500/20 motion-reduce:transform-none"
+	class="h-full rounded-3xl border border-line bg-surface p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-lg motion-reduce:transform-none"
 >
-	<p class="text-sm uppercase tracking-widest text-slate-400">{label}</p>
-	<p class="mt-3 font-mono text-3xl font-semibold text-white">{format(shown.current)}</p>
+	<p class="text-sm uppercase tracking-widest text-primary">{label}</p>
+	<p class="mt-3 font-mono text-3xl font-semibold text-ink">{format(shown.current)}</p>
 </div>

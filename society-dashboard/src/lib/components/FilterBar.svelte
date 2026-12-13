@@ -22,8 +22,8 @@
 				aria-pressed={period === option}
 				class="flex-1 cursor-pointer rounded-2xl border px-5 py-3 text-base whitespace-nowrap transition {period ===
 				option
-					? 'border-cyan-400 bg-cyan-400/15 font-medium text-cyan-300'
-					: 'border-white/10 text-slate-400 hover:border-cyan-400/50 hover:text-white'}"
+					? 'border-highlight bg-highlight font-medium text-ink'
+					: 'border-line bg-surface text-ink hover:border-accent hover:bg-hover'}"
 				onclick={() => onPeriodChange(option)}
 			>
 				{formatPeriod(option)}
@@ -31,14 +31,14 @@
 		{/each}
 	</div>
 
-	<div class="flex rounded-full border border-white/10 p-1">
+	<div class="flex rounded-full border border-line bg-surface p-1">
 		{#each types as option (option)}
 			<button
 				type="button"
 				aria-pressed={type === option}
-				class="cursor-pointer rounded-full px-5 py-2.5 text-base capitalize {type === option
-					? 'bg-cyan-400 font-medium text-slate-950'
-					: 'text-slate-400 hover:text-white'}"
+				class="cursor-pointer rounded-full px-5 py-2.5 text-base capitalize transition {type === option
+					? 'bg-highlight font-medium text-ink'
+					: 'text-ink hover:bg-hover'}"
 				onclick={() => (type = option)}
 			>
 				{option}

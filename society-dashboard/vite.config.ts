@@ -6,7 +6,7 @@ import { svelteTesting } from "@testing-library/svelte/vite";
 
 export default defineConfig({
   plugins: [
-    	svelteTesting(),
+    svelteTesting(),
     tailwindcss(),
     sveltekit({
       compilerOptions: {
